@@ -1,8 +1,27 @@
 # pcfg-brand-assets
 
-Public PCFG (Peter Cunningham Family Group) brand assets — primarily logos, in PNG format with transparent backgrounds.
+Public PCFG (Peter Cunningham Family Group) brand assets: the logo suite in
+runtime PNG form plus the vector and print sources.
 
-This repo exists so the PCFG branding skills (in the private `claude-brain` repo) can fetch logos at runtime over plain HTTPS without authentication. Centralising assets here means a logo update in one place propagates everywhere.
+This repo exists so the PCFG branding skills (in the private `claude-brain`
+repo) can fetch logos at runtime over plain HTTPS without authentication.
+Centralising assets here means a logo update in one place propagates
+everywhere.
+
+## Layout
+
+| Folder | Contents | Use |
+|---|---|---|
+| `logos/` | 35 PNGs, transparent background | **Runtime.** Fetched by `pcfgv2_core.get_logo()`. Do not rename or remove anything here |
+| `master/svg/` | 35 SVGs | Web and any use needing a scalable mark |
+| `master/eps/` | 35 CMYK EPS | Send to printers |
+| `master/pdf/` | 35 CMYK PDF | Send to printers and designers |
+
+Every variant exists in all four formats under the same base name, so
+`pcfg-horizontal-dark` is available as `.png`, `.svg`, `.eps` and `.pdf`.
+
+`logos/` is load-bearing. The branding skills fetch by exact filename, so a
+rename there breaks document generation everywhere.
 
 ## Fetching a logo
 
@@ -11,91 +30,79 @@ https://raw.githubusercontent.com/git-jasonc/pcfg-brand-assets/main/logos/<filen
 ```
 
 Example:
+
 ```
 https://raw.githubusercontent.com/git-jasonc/pcfg-brand-assets/main/logos/pcfg-horizontal-dark.png
 ```
 
-## Logo catalogue
+## Catalogue
 
-All filenames are kebab-case PNG with transparent backgrounds.
+Seven families, five treatments each, 35 variants in total.
 
-### Variant types
+### Families
 
-| Variant | What it is |
-|---|---|
-| `primary` | Square-ish lockup: icon + small "PCFG" wordmark and tagline below |
-| `horizontal` | Wide lockup: icon + "PCFG" wordmark + tagline beside (default for letterhead) |
-| `stacked` | Vertical lockup: icon above the wordmark |
-| `submark` | Icon only |
-| `no-icon` | Wordmark only (no icon) — primary layout |
-| `horizontal-no-icon` | Wordmark only — wide layout |
+| Family | Aspect (w/h) | What it is |
+|---|---|---|
+| `primary` | 3.08 to 3.24 | Icon, wordmark and full name, wide |
+| `horizontal` | 3.37 to 5.52 | Icon, wordmark and full name. **Letterhead default** |
+| `stacked` | 0.98 | Icon above the wordmark, square |
+| `submark` | 1.29 | Icon only |
+| `no-icon` | 3.22 | Wordmark only |
+| `horizontal-no-icon` | 2.85 to 3.71 | Wordmark only, wide |
+| `stacked-no-icon` | 1.65 | Wordmark only, stacked over two lines |
 
-### Colour treatments
+Aspect ratios differ between treatments of the same family. Size by height
+only and derive width from the file's real aspect ratio. Never set both
+dimensions independently.
 
-| Suffix | Wordmark colour | Icon | Use on |
+### Treatments
+
+| Suffix | Wordmark | Icon | Use on |
 |---|---|---|---|
-| `dark` | Deep Teal `#133F3B` | Full-colour | **Light backgrounds (default)** |
-| `full-colour` | Eggshell `#F7F9EE` | Full-colour | Dark backgrounds |
-| `light` | Eggshell `#F7F9EE` | Darker variant | Dark backgrounds (refined) |
-| `white` | All white | All white | Dark backgrounds, single-colour |
-| `black` | All black | All black single-ink | B&W prints |
+| `dark` | Deep Teal `#133F3B` | Full colour | **Light backgrounds (default)** |
+| `full-colour` | Cream `#FCF8EA` | Full colour | Dark backgrounds |
+| `light` | Cream | Darker variant | Dark backgrounds (refined) |
+| `white` | All white | All white | Dark backgrounds, single colour |
+| `black` | Off-black `#231F20` | Single ink | Black and white print |
 
-### Complete file list
+### File names
 
-**Primary** (icon + wordmark + tagline, square-ish):
-- `pcfg-primary-dark.png`
-- `pcfg-primary-full-colour.png`
-- `pcfg-primary-white.png`
-- `pcfg-primary-black.png`
-
-**Horizontal** (icon + wordmark + tagline, wide):
-- `pcfg-horizontal-dark.png` ← **letterhead default**
-- `pcfg-horizontal-full-colour.png`
-- `pcfg-horizontal-light.png`
-- `pcfg-horizontal-white.png`
-- `pcfg-horizontal-black.png`
-
-**Stacked** (icon above wordmark):
-- `pcfg-stacked-dark.png`
-- `pcfg-stacked-full-colour.png`
-- `pcfg-stacked-light.png`
-- `pcfg-stacked-black.png`
-
-**Submark** (icon only):
-- `pcfg-submark-dark.png`
-- `pcfg-submark-white.png`
-- `pcfg-submark-black.png`
-
-**No-icon** (wordmark only, primary layout):
-- `pcfg-no-icon-dark.png`
-- `pcfg-no-icon-full-colour.png`
-- `pcfg-no-icon-white.png`
-
-**Horizontal no-icon** (wordmark only, wide layout):
-- `pcfg-horizontal-no-icon-dark.png`
-- `pcfg-horizontal-no-icon-full-colour.png`
-- `pcfg-horizontal-no-icon-light.png`
-- `pcfg-horizontal-no-icon-black.png`
+`pcfg-<family>-<treatment>.<ext>`, kebab-case throughout, for each of the
+seven families above crossed with the five treatments.
 
 ## Rules of use
 
-- Never recolour, stretch, rotate, crop, or apply effects (shadows, glows, outlines)
+- Size by height only; derive width from the file's real aspect ratio
+- Never recolour, stretch, rotate, crop, or apply effects
 - Maintain clear space equal to the inside height of the "P" in the wordmark
-- Honour minimum sizes — see the PCFG Branding Guidelines (kept privately)
+- Prefer the full lockup over the submark
+- Minimum heights: primary 6.6 mm, horizontal 11.4 mm, stacked 26 mm,
+  submark 12.3 mm
+- The colours inside the artwork (`#388480`, `#FCF8EA`, `#231F20`) exist only
+  in the logos. Never use them for typesetting, fills or charts
 
-## License
+## Licence
 
-These assets belong to Peter Cunningham Family Group. They are made publicly accessible so that automated tooling can fetch them without authentication, but they remain subject to PCFG's brand usage policy — not for redistribution outside PCFG-related use.
+These assets belong to Peter Cunningham Family Group. They are made publicly
+accessible so that automated tooling can fetch them without authentication,
+but they remain subject to PCFG's brand usage policy: not for redistribution
+outside PCFG-related use.
 
 ## Updating
 
-To add a new logo or replace an existing one:
+To add or replace a logo:
 
-1. Drop the file in `logos/` (kebab-case, PNG, transparent background)
+1. Drop the file in the right folder, kebab-case, matching the naming above.
+   A PNG replacement goes in `logos/`; sources go in the matching `master/`
+   subfolder
 2. Update this README's catalogue
-3. Commit + push
-4. On each device that runs the PCFG skills, clear the cache:
+3. If the variant is new, add it to `LOGO_ASPECTS` in
+   `skills/pcfg-brand-core-v2/scripts/pcfgv2_core.py` in the `claude-brain`
+   repo, or `get_logo()` will reject the name
+4. Commit and push
+5. On each device that runs the PCFG skills, clear the cache so the next
+   fetch picks up the new version:
+
    ```
-   python ~/.claude/skills/pcfg-brand-core/scripts/logo_fetcher.py clear
+   python ~/.claude/skills/pcfg-brand-core-v2/scripts/pcfgv2_core.py prefetch
    ```
-   Next fetch picks up the new version.
